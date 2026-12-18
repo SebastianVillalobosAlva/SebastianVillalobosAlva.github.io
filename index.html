@@ -922,12 +922,26 @@
             <div>
               <span class="date">Fall 2026</span>
               <h3>TuneCheck</h3>
-              <p class="tagline">Does a fine-tuned model act differently than its base?</p>
+              <p class="tagline">Did fine-tuning change what the model does?</p>
             </div>
+            <a class="repo-btn" href="https://github.com/SebastianVillalobosAlva/TuneCheck" target="_blank" rel="noopener"><span>Repository</span> ↗</a>
           </div>
-          <ul class="chips"><li>Python</li><li>uv</li><li>Agents</li><li>Evaluation</li></ul>
+          <ul class="chips"><li>Python</li><li>Qwen3-8B</li><li>QLoRA</li><li>MCP</li><li>Agents</li><li>Sandbox evals</li></ul>
           <p>
-            A tool for comparing a base model and its fine-tuned version on the actions they take as agents, rather than only on what they say. A DSAN 6725 team project at Georgetown, built by a team split into platform, training, sandbox and audit sections. The repository is private, so there is no public link.
+            TuneCheck fine-tunes a Qwen3 model and compares it with its base on the actions each one takes in a sandboxed,
+            tool-using workflow, since chat tests show what a model says, not what it does when it can act. Tools act on a
+            simulated company, and code, never an LLM, scores every action: task success, tool-call validity, permission
+            violations, state changes and escalations. A candidate is flagged if it loses at least two cases the base
+            passed. A state machine controls every run, five agents act inside its states, and the front end is an MCP
+            server and skill for Claude Code, with a person typing every approval.
+          </p>
+          <p>
+            I built the sandbox: the simulated tools, permission rules, scorer and eval builder. On the customer-support
+            workflow the code scorer matched two human raters on 18 of 18 cases, a deliberately harmful adapter was
+            flagged in 3 of 3 runs, and a fine-tuned adapter solved 21 of 25 final-suite cases against 13 for the base. These are small
+            samples (one model, one workflow, one harmful adapter), so it reports what a fine-tune changed on its frozen
+            cases and does not certify safety. DSAN 6725 team project at Georgetown, with Ishika Gobin, Verness Chin and
+            Sharanya Atluri.
           </p>
         </div>
 
