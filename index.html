@@ -486,6 +486,19 @@
       margin: 6px 0 0;
     }
 
+
+    /* Restyle: accent bar, tech chips, featured strip */
+    .project{position:relative;overflow:hidden}
+    .project::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),#9db38f)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:0;list-style:none}
+    .chips li{font-family:'JetBrains Mono',monospace;font-size:.74rem;padding:4px 10px;border-radius:100px;background:var(--accent-soft);color:var(--accent-ink);border:1px solid #cdd8be}
+    .featured{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 28px}
+    .feat{display:block;background:var(--accent-ink);color:#f3f5e6;border-radius:var(--radius);padding:18px 20px;transition:transform .2s,box-shadow .2s}
+    .feat:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(52,73,46,.7);text-decoration:none}
+    .feat b{display:block;font-size:1.05rem;margin-bottom:4px}
+    .feat span{font-size:.82rem;opacity:.8;line-height:1.4;display:block}
+    @media(max-width:760px){.featured{grid-template-columns:1fr}}
+
     /* Projects */
     .project {
       background: var(--surface);
@@ -875,12 +888,39 @@
         <div class="sec-head">
           <div>
             <h2>Projects</h2>
-            <p class="sec-sub">What I've been building, most recent first</p>
+            <p class="sec-sub">What I've been building</p>
           </div>
         </div>
 
+        <div class="featured">
+          <a class="feat" href="#repo-radar"><b>repo-radar</b><span>Everything in your repo that needs a person, on one page. Live demo.</span></a>
+          <a class="feat" href="#stoic"><b>Stoic LLM Steering</b><span>Does steering change what a model decides, or just how it talks?</span></a>
+          <a class="feat" href="#modellens"><b>ModelLens</b><span>One interpretability interface across architectures, with an MCP server.</span></a>
+        </div>
+
+        <!-- repo-radar -->
+        <div class="project" id="repo-radar">
+          <div class="project-top">
+            <div>
+              <span class="date">2026</span>
+              <h3>repo-radar</h3>
+              <p class="tagline">Everything that needs a person, on one page</p>
+            </div>
+            <a class="repo-btn" href="https://sebastianvillalobosalva.github.io/repo-radar/" target="_blank" rel="noopener"><span>Live demo</span> ↗</a>
+            <a class="repo-btn" href="https://github.com/SebastianVillalobosAlva/repo-radar" target="_blank" rel="noopener"><span>Repository</span> ↗</a>
+          </div>
+          <ul class="chips"><li>Python</li><li>Claude Code plugin</li><li>GitHub</li><li>Team project</li></ul>
+          <p>
+            A morning dashboard for a GitHub repo: everything that needs a person (open reviews, stale work, failing
+            checks) on a single page, plus an optional map of what a team has built and what is still missing. It has an
+            engineer mode for one repo and a manager mode that rolls up several, and optional AI summaries of what each
+            commit changed. Built with Verness Chin, Ishika Gobin and Sharanya Atluri from the status tracker we made for
+            our own team project, and installable as a Claude Code plugin.
+          </p>
+        </div>
+
         <!-- Stoic LLM -->
-        <div class="project">
+        <div class="project" id="stoic">
           <div class="project-top">
             <div>
               <span class="date">Jul 2026</span>
@@ -896,6 +936,7 @@
               <span>Repository</span> ↗
             </a>
           </div>
+          <ul class="chips"><li>PyTorch</li><li>LoRA</li><li>Activation steering</li><li>Circuit analysis</li></ul>
           <p>
             The core question: if you push a model toward Stoic philosophy, does that change what the model decides, or
             just how it talks? I built a pipeline with the following to find out: contrastive pair generation,
@@ -934,7 +975,7 @@
         </div>
 
         <!-- ModelLens -->
-        <div class="project">
+        <div class="project" id="modellens">
           <div class="project-top">
             <div>
               <span class="date">Jun 2026</span>
@@ -950,6 +991,7 @@
               <span>Repository</span> ↗
             </a>
           </div>
+          <ul class="chips"><li>PyTorch</li><li>Hugging Face</li><li>Plotly</li><li>Streamlit</li><li>MCP</li></ul>
           <p>
             An interpretability toolkit that works on whatever architecture you hand it — transformer,
             CNN, LSTM, MLP. With an MCP server that exposes the toolkit to agent workflows
