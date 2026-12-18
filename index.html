@@ -893,9 +893,42 @@
         </div>
 
         <div class="featured">
+          <a class="feat" href="#gateway"><b>Smart AI Gateway</b><span>Self-healing LLM gateway that routes, monitors and rolls back models.</span></a>
+          <a class="feat" href="#tunecheck"><b>TuneCheck</b><span>Compares a base model and its fine-tune on the actions they take as agents.</span></a>
           <a class="feat" href="#repo-radar"><b>repo-radar</b><span>Everything in your repo that needs a person, on one page. Live demo.</span></a>
           <a class="feat" href="#stoic"><b>Stoic LLM Steering</b><span>Does steering change what a model decides, or just how it talks?</span></a>
           <a class="feat" href="#modellens"><b>ModelLens</b><span>One interpretability interface across architectures, with an MCP server.</span></a>
+        </div>
+
+        <!-- Smart AI Gateway -->
+        <div class="project" id="gateway">
+          <div class="project-top">
+            <div>
+              <span class="date">Fall 2026</span>
+              <h3>Smart AI Gateway</h3>
+              <p class="tagline">A self-healing LLM gateway for banking support</p>
+            </div>
+            <a class="repo-btn" href="https://github.com/SebastianVillalobosAlva/Smart-AI-Gateway" target="_blank" rel="noopener"><span>Repository</span> ↗</a>
+          </div>
+          <ul class="chips"><li>FastAPI</li><li>vLLM</li><li>Qwen3</li><li>Prometheus</li><li>Grafana</li><li>Postgres</li><li>Docker</li></ul>
+          <p>
+            A gateway that routes each banking-support message to Qwen3-1.7B or Qwen3-4B on vLLM, checks every answer, and keeps the service up when a model fails. It disables and reroutes around a failing model, rolls back bad releases, canaries new ones on a share of traffic, and runs a semantic monitor that catches a model answering in the right format with the wrong label. Model text is never shown to the customer, and message text is never stored. A DSAN 6700 (App Deployment) team project at Georgetown; the link is my fork of the team repository.
+          </p>
+        </div>
+
+        <!-- TuneCheck -->
+        <div class="project" id="tunecheck">
+          <div class="project-top">
+            <div>
+              <span class="date">Fall 2026</span>
+              <h3>TuneCheck</h3>
+              <p class="tagline">Does a fine-tuned model act differently than its base?</p>
+            </div>
+          </div>
+          <ul class="chips"><li>Python</li><li>uv</li><li>Agents</li><li>Evaluation</li></ul>
+          <p>
+            A tool for comparing a base model and its fine-tuned version on the actions they take as agents, rather than only on what they say. A DSAN 6725 team project at Georgetown, built by a team split into platform, training, sandbox and audit sections. The repository is private, so there is no public link.
+          </p>
         </div>
 
         <!-- repo-radar -->
