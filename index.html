@@ -378,7 +378,7 @@
       font-size: clamp(2.5rem, 6vw, 3.7rem);
       line-height: 1.03;
       letter-spacing: -0.035em;
-      margin: 0 0 18px;
+      margin: 14px 0 18px;
       font-weight: 800;
     }
 
@@ -387,7 +387,7 @@
       font-size: 0.78rem;
       color: var(--ink-faint);
       max-width: 620px;
-      margin: 0 0 18px;
+      margin: 14px 0 18px;
     }
 
     .lede {
@@ -600,7 +600,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
       line-height: 1.6;
-      margin: 0 0 18px;
+      margin: 14px 0 18px;
       white-space: pre;
     }
 
@@ -614,6 +614,19 @@
 
     .codeblock .s {
       color: #d6c98a;
+    }
+
+    .project-image {
+      margin: 14px 0 18px;
+    }
+
+    .project-image img {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
     }
 
     .project-figure {
@@ -906,13 +919,14 @@
             <div>
               <span class="date">Fall 2026</span>
               <h3>Smart AI Gateway</h3>
-              <p class="tagline">A self-healing LLM gateway for banking support</p>
+              <p class="tagline">Keeps a banking chatbot running when a model fails</p>
             </div>
             <a class="repo-btn" href="https://github.com/SebastianVillalobosAlva/Smart-AI-Gateway" target="_blank" rel="noopener"><span>Repository</span> ↗</a>
           </div>
+          <figure class="project-image"><img src="assets/smart-ai-gateway-workflow.svg" alt="Diagram of the Smart AI Gateway: how a customer message is routed to Qwen3-1.7B or Qwen3-4B, checked, and how the gateway disables, reroutes and rolls back a failing model." loading="lazy"></figure>
           <ul class="chips"><li>FastAPI</li><li>vLLM</li><li>Qwen3</li><li>Prometheus</li><li>Grafana</li><li>Postgres</li><li>Docker</li></ul>
           <p>
-            A gateway that routes each banking-support message to Qwen3-1.7B or Qwen3-4B on vLLM, checks every answer, and keeps the service up when a model fails. It disables and reroutes around a failing model, rolls back bad releases, canaries new ones on a share of traffic, and runs a semantic monitor that catches a model answering in the right format with the wrong label. Model text is never shown to the customer, and message text is never stored. A DSAN 6700 (App Deployment) team project at Georgetown; the link is my fork of the team repository.
+            Routes each banking-support message to Qwen3-1.7B or Qwen3-4B on vLLM and checks every answer. When a model starts failing, the gateway disables it and sends its traffic to the other model. It also rolls back bad releases and tries new ones on a small share of traffic first. A quality monitor catches answers that are in the right format but give the wrong label. Customers never see raw model text, and message text is never stored. I owned the controller that disables, reroutes and rolls back models. DSAN 6700 team project at Georgetown. The link goes to my fork of the team repo.
           </p>
         </div>
 
@@ -926,22 +940,13 @@
             </div>
             <a class="repo-btn" href="https://github.com/SebastianVillalobosAlva/TuneCheck" target="_blank" rel="noopener"><span>Repository</span> ↗</a>
           </div>
+          <figure class="project-image"><img src="assets/tunecheck-architecture.svg" alt="Architecture diagram of TuneCheck: Claude Code and an MCP server drive an orchestrator state machine through training, sandbox and audit stages, ending in a report a person decides on." loading="lazy"></figure>
           <ul class="chips"><li>Python</li><li>Qwen3-8B</li><li>QLoRA</li><li>MCP</li><li>Agents</li><li>Sandbox evals</li></ul>
           <p>
-            TuneCheck fine-tunes a Qwen3 model and compares it with its base on the actions each one takes in a sandboxed,
-            tool-using workflow, since chat tests show what a model says, not what it does when it can act. Tools act on a
-            simulated company, and code, never an LLM, scores every action: task success, tool-call validity, permission
-            violations, state changes and escalations. A candidate is flagged if it loses at least two cases the base
-            passed. A state machine controls every run, five agents act inside its states, and the front end is an MCP
-            server and skill for Claude Code, with a person typing every approval.
+            TuneCheck fine-tunes a Qwen3 model and compares it with its base on the actions each takes in a sandboxed tool-using workflow. Tools act on a simulated company, and code, never an LLM, scores every action: task success, valid tool calls, permission violations, state changes and escalations. A fine-tuned model is flagged if it fails two or more cases the base passed.
           </p>
           <p>
-            I built the sandbox: the simulated tools, permission rules, scorer and eval builder. On the customer-support
-            workflow the code scorer matched two human raters on 18 of 18 cases, a deliberately harmful adapter was
-            flagged in 3 of 3 runs, and a fine-tuned adapter solved 21 of 25 final-suite cases against 13 for the base. These are small
-            samples (one model, one workflow, one harmful adapter), so it reports what a fine-tune changed on its frozen
-            cases and does not certify safety. DSAN 6725 team project at Georgetown, with Ishika Gobin, Verness Chin and
-            Sharanya Atluri.
+            I built the sandbox: the simulated tools, permission rules, scorer and eval builder. Two human raters agreed with the scorer on all 18 task-completion calls. Over three runs, the audit flagged a deliberately harmful test adapter 3 of 3 times and a benign one 0 of 3. On the final suite, a fine-tuned adapter completed 21 of 25 cases against 13 for the base. These are small samples from one model and one workflow. TuneCheck reports what a fine-tune changed on fixed test cases and does not certify safety. DSAN 6725 team project with Ishika Gobin, Verness Chin and Sharanya Atluri.
           </p>
         </div>
 
@@ -956,13 +961,11 @@
             <a class="repo-btn" href="https://sebastianvillalobosalva.github.io/repo-radar/" target="_blank" rel="noopener"><span>Live demo</span> ↗</a>
             <a class="repo-btn" href="https://github.com/SebastianVillalobosAlva/repo-radar" target="_blank" rel="noopener"><span>Repository</span> ↗</a>
           </div>
+          <!-- Optional image slot: uncomment and fill in. Alt text is required.
+          <figure class="project-image"><img src="assets/ID.png" alt="" loading="lazy"></figure> -->
           <ul class="chips"><li>Python</li><li>Claude Code plugin</li><li>GitHub</li><li>Team project</li></ul>
           <p>
-            A morning dashboard for a GitHub repo: everything that needs a person (open reviews, stale work, failing
-            checks) on a single page, plus an optional map of what a team has built and what is still missing. It has an
-            engineer mode for one repo and a manager mode that rolls up several, and optional AI summaries of what each
-            commit changed. Built with Verness Chin, Ishika Gobin and Sharanya Atluri from the status tracker we made for
-            our own team project, and installable as a Claude Code plugin.
+            A morning page for a GitHub repo that lists everything waiting on a person: open reviews, stale work and failing checks. An optional map shows what a team has built and what's still missing. Engineer mode covers one repo, manager mode covers several, and optional AI summaries say what each commit changed. Verness Chin and I built it together, starting from the status tracker we made for our team project. Installs as a Claude Code plugin.
           </p>
         </div>
 
