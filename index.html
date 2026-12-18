@@ -923,11 +923,15 @@
             </div>
             <a class="repo-btn" href="https://github.com/SebastianVillalobosAlva/Smart-AI-Gateway" target="_blank" rel="noopener"><span>Repository</span> ↗</a>
           </div>
-          <figure class="project-image"><img src="assets/smart-ai-gateway-workflow.svg" alt="Diagram of the Smart AI Gateway: how a customer message is routed to Qwen3-1.7B or Qwen3-4B, checked, and how the gateway disables, reroutes and rolls back a failing model." loading="lazy"></figure>
           <ul class="chips"><li>FastAPI</li><li>vLLM</li><li>Qwen3</li><li>Prometheus</li><li>Grafana</li><li>Postgres</li><li>Docker</li></ul>
           <p>
             Routes each banking-support message to Qwen3-1.7B or Qwen3-4B on vLLM and checks every answer. When a model starts failing, the gateway disables it and sends its traffic to the other model. It also rolls back bad releases and tries new ones on a small share of traffic first. A quality monitor catches answers that are in the right format but give the wrong label. Customers never see raw model text, and message text is never stored. I owned the controller that disables, reroutes and rolls back models. DSAN 6700 team project at Georgetown. The link goes to my fork of the team repo.
           </p>
+          <figure class="project-figure">
+            <img src="assets/smart-ai-gateway-workflow.svg"
+              alt="Diagram of the Smart AI Gateway: how a customer message is routed to Qwen3-1.7B or Qwen3-4B, checked, and how the gateway disables, reroutes and rolls back a failing model."
+              loading="lazy">
+          </figure>
         </div>
 
         <!-- TuneCheck -->
@@ -940,7 +944,6 @@
             </div>
             <a class="repo-btn" href="https://github.com/SebastianVillalobosAlva/TuneCheck" target="_blank" rel="noopener"><span>Repository</span> ↗</a>
           </div>
-          <figure class="project-image"><img src="assets/tunecheck-architecture.svg" alt="Architecture diagram of TuneCheck: Claude Code and an MCP server drive an orchestrator state machine through training, sandbox and audit stages, ending in a report a person decides on." loading="lazy"></figure>
           <ul class="chips"><li>Python</li><li>Qwen3-8B</li><li>QLoRA</li><li>MCP</li><li>Agents</li><li>Sandbox evals</li></ul>
           <p>
             TuneCheck fine-tunes a Qwen3 model and compares it with its base on the actions each takes in a sandboxed tool-using workflow. Tools act on a simulated company, and code, never an LLM, scores every action: task success, valid tool calls, permission violations, state changes and escalations. A fine-tuned model is flagged if it fails two or more cases the base passed.
@@ -948,6 +951,11 @@
           <p>
             I built the sandbox: the simulated tools, permission rules, scorer and eval builder. Two human raters agreed with the scorer on all 18 task-completion calls. Over three runs, the audit flagged a deliberately harmful test adapter 3 of 3 times and a benign one 0 of 3. On the final suite, a fine-tuned adapter completed 21 of 25 cases against 13 for the base. These are small samples from one model and one workflow. TuneCheck reports what a fine-tune changed on fixed test cases and does not certify safety. DSAN 6725 team project with Ishika Gobin, Verness Chin and Sharanya Atluri.
           </p>
+          <figure class="project-figure">
+            <img src="assets/tunecheck-architecture.svg"
+              alt="Architecture diagram of TuneCheck: Claude Code and an MCP server drive an orchestrator state machine through training, sandbox and audit stages, ending in a report a person decides on."
+              loading="lazy">
+          </figure>
         </div>
 
         <!-- repo-radar -->
